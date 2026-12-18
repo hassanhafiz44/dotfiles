@@ -32,7 +32,7 @@ wait, which-key lists everything (`<leader>sk` searches all keymaps).
 | `<leader>bd` `<leader>bo` | delete buffer / other buffers |
 | `<S-h>` `<S-l>` | previous / next buffer |
 | `<C-h/j/k/l>` `<C-arrows>` `<leader>-` `<leader>\|` | window move / resize / split |
-| `<C-/>` | terminal (`<Esc><Esc>` leaves terminal mode) |
+| `<C-/>` | floating terminal: show / hide, the shell keeps running (`<Esc><Esc>` leaves terminal mode) |
 | `]]` `[[` | next / previous reference of the word (in LSP buffers) |
 | `<leader>n` `<leader>un` | notification history / dismiss |
 | `sa` `sd` `sr` | surround add / delete / replace (mini.surround) |

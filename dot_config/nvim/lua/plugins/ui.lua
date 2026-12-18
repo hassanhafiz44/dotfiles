@@ -31,6 +31,8 @@ require('snacks').setup({
   quickfile = { enabled = true },
   scope = { enabled = true },
   statuscolumn = { enabled = true },
+  -- <C-/> popup; hiding keeps the shell running
+  terminal = { win = { position = 'float', border = vim.o.winborder } },
   words = { enabled = true }, -- highlight / jump between LSP references
 })
 
