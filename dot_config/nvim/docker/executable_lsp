@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Runs a language server inside Docker, speaking LSP over stdin/stdout.
+# Usage: lsp <go|node|rust> <project-root> <server command...>
+#
+# The project and the language's caches are mounted at the SAME paths as on
+# the host, so file paths the server reports (your code, downloaded
+# dependencies) open directly in Neovim. The container is removed when Neovim
+# closes the connection.
+set -euo pipefail
+
+lang=$1
+root=$(realpath "$2")
+shift 2
+
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/nvim-docker/$lang"
+mkdir -p "$cache/home"
+env=(-e HOME="$cache/home")
+memory=2g
+
+case $lang in
+  go)
+    mkdir -p "$cache/mod" "$cache/build"
+    env+=(-e GOPATH="$cache/home/go" -e GOMODCACHE="$cache/mod" -e GOCACHE="$cache/build" -e GOFLAGS=-buildvcs=false)
+    ;;
+  rust)
+    # Crates registry and build output live in the cache, not in the project.
+    mkdir -p "$cache/cargo" "$cache/target"
+    env+=(-e CARGO_HOME="$cache/cargo" -e CARGO_TARGET_DIR="$cache/target")
+    memory=3g
+    ;;
+esac
+
+# Neovim sets NVIM_LSP_READONLY=1 for files outside any project: the folder
+# is mounted read-only (the server never writes; edits go through Neovim).
+mount="$root:$root"
+[[ ${NVIM_LSP_READONLY:-0} == 1 ]] && mount="$root:$root:ro"
+
+exec docker run --rm -i --init \
+  --label nvim-lsp="$lang" \
+  --memory "$memory" \
+  --user "$(id -u):$(id -g)" \
+  "${env[@]}" \
+  -v "$cache:$cache" \
+  -v "$mount" \
+  -w "$root" \
+  "nvim-lsp-$lang" "$@"
