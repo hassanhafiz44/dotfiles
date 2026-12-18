@@ -43,6 +43,8 @@ o.swapfile = false
 o.updatetime = 250
 o.timeoutlen = 300
 o.completeopt = { 'menu', 'menuone', 'noselect', 'popup' }
+-- kebab-case is one word for w/b/e, ciw, * and completion (also `a-b` in code).
+o.iskeyword:append('-')
 
 -- Search
 o.ignorecase = true
