@@ -14,6 +14,13 @@ require('mini.icons').setup()
 MiniIcons.mock_nvim_web_devicons()
 
 require('mini.statusline').setup()
+-- Open buffers as tabs (<S-h> / <S-l> follow its order); [+] marks unsaved ones.
+require('mini.tabline').setup({
+  format = function(buf_id, label)
+    local suffix = vim.bo[buf_id].modified and '[+] ' or ''
+    return MiniTabline.default_format(buf_id, label) .. suffix
+  end,
+})
 
 -- Render markdown in the buffer (headings, lists, checkboxes, tables, code);
 -- the cursor line shows raw text. h1 and h2 get a border line.
