@@ -27,6 +27,7 @@ vim.pack.add({
   gh('stevearc/conform.nvim'),
   gh('lewis6991/gitsigns.nvim'),
   gh('b0o/SchemaStore.nvim'),
+  gh('MeanderingProgrammer/render-markdown.nvim'),
 }, { confirm = false })
 
 -- Order matters: UI first, then mason (puts its bin/ on PATH) before treesitter/LSP.

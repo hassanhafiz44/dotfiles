@@ -15,6 +15,12 @@ MiniIcons.mock_nvim_web_devicons()
 
 require('mini.statusline').setup()
 
+-- Render markdown in the buffer (headings, lists, checkboxes, tables, code);
+-- the cursor line shows raw text. h1 and h2 get a border line.
+require('render-markdown').setup({
+  heading = { border = { true, true, false, false, false, false } },
+})
+
 require('snacks').setup({
   bigfile = { enabled = true }, -- disable heavy features on huge files
   explorer = { enabled = true },
@@ -94,6 +100,14 @@ Snacks.toggle
     set = function(state) vim.lsp.enable('harper_ls', state) end,
   })
   :map('<leader>ug')
+Snacks.toggle
+  .new({
+    id = 'render_markdown',
+    name = 'Markdown rendering (buffer)',
+    get = function() return require('render-markdown').get(vim.api.nvim_get_current_buf()) end,
+    set = function(state) require('render-markdown').set_buf(state) end,
+  })
+  :map('<leader>um')
 
 local wk = require('which-key')
 -- The helix preset hardcodes border = 'rounded'; follow 'winborder' instead.

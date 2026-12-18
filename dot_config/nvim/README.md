@@ -49,6 +49,7 @@ which-key shows whether each toggle is on or off; switching shows a notification
 | `uf` | format on save |
 | `ug` | grammar and spelling check (harper-ls) |
 | `us` | built-in `'spell'` (off by default, harper replaces it) |
+| `um` | markdown rendering in the current buffer (render-markdown.nvim) |
 | `ud` | diagnostics |
 | `uC` | colorscheme picker |
 
