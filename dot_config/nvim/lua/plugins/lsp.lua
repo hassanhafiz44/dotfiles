@@ -107,16 +107,18 @@ vim.lsp.config('docker_language_server', { init_options = { telemetry = 'off' } 
 -- Grammar and spelling for prose and code comments (the built-in 'spell' is
 -- off; <leader>us turns it on). Words added with <leader>cw or a code action
 -- land in spell/harper.txt, which lives in this config.
--- Harper only understands the language ids it knows: "shellscript", not "sh".
+-- Harper only understands the language ids it knows: "shellscript", not "sh" or "zsh".
 local english_dialect = 'American' -- American | British | Australian | Canadian | Indian
 vim.lsp.config('harper_ls', {
   -- Prose first, then languages whose comments are worth checking.
   filetypes = vim.split(
-    'markdown gitcommit text lua python sh bash go rust php c toml html'
+    'markdown gitcommit text lua python sh bash zsh go rust php c toml html'
       .. ' javascript javascriptreact typescript typescriptreact',
     ' '
   ),
-  get_language_id = function(_, ft) return (ft == 'sh' or ft == 'bash') and 'shellscript' or ft end,
+  get_language_id = function(_, ft)
+    return (ft == 'sh' or ft == 'bash' or ft == 'zsh') and 'shellscript' or ft
+  end,
   settings = {
     ['harper-ls'] = {
       dialect = english_dialect,

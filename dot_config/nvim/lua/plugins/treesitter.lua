@@ -35,6 +35,7 @@ local ensure = {
   'vim',
   'vimdoc',
   'yaml',
+  'zsh',
 }
 
 local function ts_ready() return vim.fn.executable('tree-sitter') == 1 end
